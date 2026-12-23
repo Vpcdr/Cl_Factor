@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="theme-color" content="#0F4C3C">
-<title>مدیریت لایسنس — فاکتور آنلاین</title>
+<title>مدیریت لایسنس امضاشده — فاکتور آنلاین</title>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--g:#B78C2E;--g2:#8B6914;--d:#0F4C3C;--bg:#F5F1E8;--line:#efe7d2;--ink:#1d2b26}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -16,105 +15,177 @@ body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px;color:var(-
 .card{background:#fff;border-radius:20px;border-top:5px solid var(--g);box-shadow:0 10px 24px rgba(15,76,60,.12);padding:16px;margin-bottom:14px}
 h1{color:var(--d);font-size:19px;margin:0}h3{color:var(--d);font-size:15px;margin:0 0 10px}
 label{display:block;font-weight:700;font-size:13px;color:var(--d);margin:10px 0 4px}
-input,select{width:100%;font:inherit;padding:10px 11px;border:2px solid #e3dcc8;border-radius:12px;background:#fff;outline:0}
-input:focus{border-color:var(--g)}
+input,select,textarea{width:100%;font:inherit;padding:10px 11px;border:2px solid #e3dcc8;border-radius:12px;background:#fff;outline:0}
+input:focus,textarea:focus{border-color:var(--g)}
 .btn{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:14px;padding:10px 14px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#CDA143,var(--g));box-shadow:0 4px 0 var(--g2)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--g2)}
 .btn.s{background:linear-gradient(180deg,#1b6b55,var(--d));box-shadow:0 4px 0 #08301f}
 .btn.w{background:#fff;color:var(--d);border:2px solid var(--g);box-shadow:0 3px 0 #e3dcc8}
 .btn.r{background:linear-gradient(180deg,#d9534f,#b3261e);box-shadow:0 4px 0 #7a1712}
-.btn.sm{padding:6px 10px;font-size:12px;border-radius:10px}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:10px}.btn.full{width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0}.tabs .btn{flex:none;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs .btn{font-size:12px;padding:8px 10px}
 .item{border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:#fffdf8}
-.muted{color:#6b6b6b;font-size:12px}.code{font-family:ui-monospace,monospace;font-weight:800;direction:ltr;word-break:break-all;color:var(--d)}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--d);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;display:none;z-index:99}
+.muted{color:#6b6b6b;font-size:12px;line-height:1.9}.code{font-family:ui-monospace,monospace;font-weight:700;direction:ltr;word-break:break-all;color:var(--d);font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--d);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;display:none;z-index:99;max-width:92vw;text-align:center}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}#modal.show{display:flex}
-#mbox{background:#fff;border-radius:20px;border-top:5px solid var(--g);padding:16px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
-.ok{background:#dff5e8;color:#0b6b3a}.no{background:#fde0de;color:#b3261e}.box{border-radius:14px;padding:12px;font-weight:800;margin-top:12px}
+#mbox{background:#fff;border-radius:20px;border-top:5px solid var(--g);padding:16px;max-width:440px;width:100%;max-height:92vh;overflow:auto}
+.box{border-radius:14px;padding:12px;font-weight:800;margin-top:12px;line-height:1.9}.ok{background:#dff5e8;color:#0b6b3a}.no{background:#fde0de;color:#b3261e}.warn{background:#fff3d6;color:#8a5a00}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800}.b-ok{background:#dff5e8;color:#0b6b3a}.b-no{background:#fde0de;color:#b3261e}
 footer{text-align:center;color:var(--d);font-weight:700;font-size:12px;padding:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h1>🔑 مدیریت لایسنس</h1><div class="row" style="flex:none"><a class="btn sm w" href="https://vpcdr.github.io/factor-online/" style="text-decoration:none">🧾 برنامه‌ی اصلی</a><button class="btn sm r" id="lockBtn" style="display:none">قفل</button></div></div>
- <div id="login" class="card"><h3>ورود مدیر</h3><input id="pw" type="password" placeholder="رمز عبور" autocomplete="off"><button class="btn s" id="pwGo" style="width:100%;margin-top:12px">ورود</button></div>
+ <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h1>🔑 مدیریت لایسنس امضاشده</h1><div class="row" style="flex:none"><a class="btn sm w" href="https://vpcdr.github.io/factor-online/" style="text-decoration:none">🧾 برنامه‌ی اصلی</a><button class="btn sm r" id="lockBtn" style="display:none">قفل</button></div></div>
+ <div id="setup" class="card" style="display:none"><h3>ساخت کلید امضا (فقط یک‌بار)</h3>
+  <p class="muted">یک جفت کلید ساخته می‌شود. <b>کلید خصوصی</b> فقط در همین مرورگر و با رمزی که تعیین می‌کنید رمزنگاری‌شده می‌ماند و هرگز جایی فرستاده نمی‌شود. <b>کلید عمومی</b> را بعدا داخل برنامه می‌گذارید.</p>
+  <label>رمز (حداقل ۸ نویسه)</label><input id="s_p1" type="password" autocomplete="new-password"><label>تکرار رمز</label><input id="s_p2" type="password" autocomplete="new-password">
+  <div class="box warn">⚠️ اگر رمز یا کلید را گم کنید، لایسنس جدید نمی‌توانید بسازید و باید کلید تازه بسازید و برنامه را دوباره منتشر کنید. حتما بعد از ساخت، «پشتیبان کلید» را دانلود و جای امن نگه دارید.</div>
+  <button class="btn s full" id="s_go" style="margin-top:12px">ساخت کلید</button></div>
+ <div id="login" class="card" style="display:none"><h3>ورود مدیر</h3><label>رمز کلید</label><input id="l_p" type="password" autocomplete="current-password"><button class="btn s full" id="l_go" style="margin-top:12px">ورود</button>
+  <div class="row" style="margin-top:10px"><label class="btn sm w" style="margin:0;text-align:center">⬆️ بازیابی کلید از پشتیبان<input id="l_imp" type="file" accept=".json" hidden></label></div></div>
  <div id="app" style="display:none">
-  <div class="tabs"><button class="btn" data-t="new">➕ صدور لایسنس جدید</button><button class="btn w" data-t="list">📋 لیست لایسنس‌ها</button><button class="btn w" data-t="chk">✅ بررسی صحت</button></div>
-  <section id="t-new"><div class="card"><h3>صدور لایسنس مادام‌العمر</h3>
-   <label>شماره مشتری</label><input id="n_no" dir="ltr" inputmode="numeric" placeholder="1001"><label>نام مشتری</label><input id="n_name"><label>شماره موبایل</label><input id="n_mob" dir="ltr" inputmode="tel" placeholder="09...">
-   <button class="btn" id="genBtn" style="width:100%;margin-top:14px">🔑 تولید لایسنس مادام‌العمر</button><div id="genOut"></div></div></section>
-  <section id="t-list" style="display:none"><div class="card"><div class="row"><input id="q" placeholder="🔍 جستجو (نام، موبایل، شماره مشتری، کد)"></div>
-   <div class="row" style="margin-top:10px"><button class="btn sm s" id="csvBtn">⬇️ CSV</button><button class="btn sm s" id="jsonBtn">⬇️ JSON</button><label class="btn sm w" style="margin:0;text-align:center">⬆️ بازیابی JSON<input id="imp" type="file" accept=".json" hidden></label></div><div id="cnt" class="muted" style="margin-top:8px"></div></div><div id="list"></div></section>
-  <section id="t-chk" style="display:none"><div class="card"><h3>بررسی صحت لایسنس</h3><label>شماره مشتری</label><input id="c_no" dir="ltr" placeholder="1001"><label>کد لایسنس (یا کد کامل)</label><input id="c_code" dir="ltr" placeholder="VPCDR-XXXX-XXXX-XXXX"><button class="btn s" id="chkBtn" style="width:100%;margin-top:14px">بررسی</button><div id="chkOut"></div></div></section>
+  <div class="tabs"><button class="btn" data-t="new">➕ صدور لایسنس</button><button class="btn w" data-t="list">📋 لیست</button><button class="btn w" data-t="chk">✅ بررسی</button><button class="btn w" data-t="key">🗝 کلید و پشتیبان</button></div>
+  <section id="t-new"><div class="card"><h3>صدور لایسنس جدید</h3>
+   <label>شماره مشتری</label><input id="n_no" dir="ltr" placeholder="1001"><label>نام مشتری</label><input id="n_name"><label>موبایل</label><input id="n_mob" dir="ltr" inputmode="tel" placeholder="09...">
+   <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="n_bind" checked style="width:auto"> قفل به شناسه‌ی دستگاه (پیشنهادی)</label>
+   <div id="n_devbox"><label>شناسه‌ی دستگاه مشتری (از صفحه‌ی «لایسنس» برنامه)</label><input id="n_dev" dir="ltr" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters"></div>
+   <label>نوع لایسنس</label><select id="n_type"><option value="life">مادام‌العمر</option><option value="time">مدت‌دار</option></select>
+   <div id="n_daybox" style="display:none"><label>مدت (روز)</label><input id="n_days" inputmode="numeric" value="365" dir="ltr"></div>
+   <button class="btn full" id="genBtn" style="margin-top:14px">🔑 صدور لایسنس</button><div id="genOut"></div></div></section>
+  <section id="t-list" style="display:none"><div class="card"><input id="q" placeholder="🔍 جستجو (نام، موبایل، شماره مشتری، شناسه‌ی دستگاه)">
+   <div class="row" style="margin-top:10px"><button class="btn sm s" id="csvBtn">⬇️ CSV</button><button class="btn sm s" id="jsonBtn">⬇️ JSON</button><label class="btn sm w" style="margin:0;text-align:center">⬆️ بازیابی JSON<input id="imp" type="file" accept=".json" hidden></label></div>
+   <div class="row" style="margin-top:8px"><button class="btn sm w" id="revBtn">🚫 فایل ابطال (revoked.json)</button></div><div id="cnt" class="muted" style="margin-top:8px"></div></div><div id="list"></div></section>
+  <section id="t-chk" style="display:none"><div class="card"><h3>بررسی لایسنس</h3><label>کد لایسنس</label><textarea id="c_tok" dir="ltr" rows="4" placeholder="FO1...."></textarea><button class="btn s full" id="chkBtn" style="margin-top:12px">بررسی</button><div id="chkOut"></div></div></section>
+  <section id="t-key" style="display:none"><div class="card"><h3>کلید عمومی (برای گذاشتن داخل برنامه)</h3><p class="muted">این خط را در فایل <b>index.html</b> برنامه جای <span dir="ltr">const LIC_PUB=null;</span> بگذارید، یا آن را برای سازنده‌ی برنامه بفرستید. کلید عمومی محرمانه نیست.</p><textarea id="k_pub" dir="ltr" rows="5" readonly></textarea><button class="btn sm s" id="k_cp" style="margin-top:8px">📋 کپی</button></div>
+   <div class="card"><h3>پشتیبان کلید خصوصی (رمزنگاری‌شده)</h3><p class="muted">این فایل بدون رمزتان بی‌فایده است. آن را جای امن نگه دارید.</p><button class="btn s full" id="k_bk">⬇️ دانلود پشتیبان کلید</button></div>
+   <div class="card"><h3>تغییر رمز کلید</h3><label>رمز فعلی</label><input id="k_o" type="password"><label>رمز جدید (حداقل ۸ نویسه)</label><input id="k_n" type="password"><button class="btn w full" id="k_ch" style="margin-top:10px">تغییر رمز</button></div>
+   <div class="card"><h3 style="color:#b3261e">حذف کلید</h3><p class="muted">با حذف کلید، همه‌ی لایسنس‌های صادرشده بی‌اعتبار می‌شوند (تا کلید جدید داخل برنامه گذاشته شود). فقط با پشتیبان می‌توان برگشت.</p><button class="btn r full" id="k_del">🗑 حذف کلید</button></div></section>
  </div>
 </div>
-<footer>Created by VPCDR · License Manager</footer>
+<footer>Created by VPCDR · License Manager (امضای ECDSA P-256)</footer>
 <div id="modal"><div id="mbox"></div></div><div id="toast"></div>
 <script>
-/* ===== هسته‌ی لایسنس: دقیقا همان الگوریتم برنامه‌ی اصلی ===== */
-const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',SALT='VPCDR#factor-online#2026',TRIAL=2*864e5;
-function chk(s){let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;let o='';for(let i=0;i<4;i++){o+=AL[h&31];h>>>=5}return o}
-function makeCode(cust){const r=()=>Array.from({length:4},()=>AL[crypto.getRandomValues(new Uint8Array(1))[0]&31]).join('');const a=r(),b=r();return `VPCDR-${a}-${b}-${chk(cust+a+b+SALT)}`}
-function validLic(cust,code){cust=String(cust).trim();code=String(code).trim().toUpperCase();const m=code.match(/^VPCDR-([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{4})$/);return !!cust&&/^[A-Za-z0-9]+$/.test(cust)&&!!m&&chk(cust+m[1]+m[2]+SALT)===m[3]}
+/* ===== هسته‌ی رمزنگاری (WebCrypto): ECDSA P-256 ===== */
+const b64e=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const b64u=u=>b64e(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const enc=new TextEncoder(),dec=new TextDecoder();
+async function pbkdf(pass,salt,usage){const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,usage)}
+/* ساخت کلید: کلید خصوصی با رمز شما رمزنگاری و ذخیره می‌شود؛ کلید عمومی آزاد است */
+async function makeKeyBlob(pass){
+ const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+ const priv=await crypto.subtle.exportKey('jwk',kp.privateKey),pubFull=await crypto.subtle.exportKey('jwk',kp.publicKey);
+ const pub={kty:pubFull.kty,crv:pubFull.crv,x:pubFull.x,y:pubFull.y};
+ return sealKey(priv,pub,pass);
+}
+async function sealKey(priv,pub,pass){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const k=await pbkdf(pass,salt,['encrypt']);
+ const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(priv)));
+ return {v:1,s:b64u(salt),i:b64u(iv),c:b64u(new Uint8Array(c)),pub};
+}
+async function openKey(blob,pass){
+ const k=await pbkdf(pass,b64d(blob.s),['decrypt']);
+ const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(blob.i)},k,b64d(blob.c));
+ const jwk=JSON.parse(dec.decode(p));
+ return crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+}
+async function signToken(privKey,payload){
+ const body='FO1.'+b64u(enc.encode(JSON.stringify(payload)));
+ const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},privKey,enc.encode(body));
+ return body+'.'+b64u(new Uint8Array(sig));
+}
+async function verifyToken(pub,tok){
+ const m=String(tok||'').replace(/\s+/g,'').match(/^FO1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);if(!m)return null;
+ const key=await crypto.subtle.importKey('jwk',pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64d(m[2]),enc.encode('FO1.'+m[1]))))return null;
+ return JSON.parse(dec.decode(b64d(m[1])));
+}
 
-const PW=[118,83,103,64,53,48,52,54,51,53,57,35,68,70];
+async function unsealJwk(blob,pass){
+ const k=await pbkdf(pass,b64d(blob.s),['decrypt']);
+ const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(blob.i)},k,b64d(blob.c));
+ return JSON.parse(dec.decode(p));
+}
+
 /* ===== ابزارها ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DBK='licenses_db',ld=()=>{try{return JSON.parse(localStorage.getItem(DBK))||[]}catch(e){return[]}},sv=v=>localStorage.setItem(DBK,JSON.stringify(v));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const KEYK='lm_key',DBK='lm_db',ld=()=>{try{return JSON.parse(localStorage.getItem(DBK))||[]}catch(e){return[]}},sv=v=>localStorage.setItem(DBK,JSON.stringify(v));
+const blobGet=()=>{try{return JSON.parse(localStorage.getItem(KEYK))}catch(e){return null}};
+const uid=()=>'L'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 const jd=ms=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(ms);
 const norm=s=>String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
-function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2000)}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2400)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('✓ کپی شد')}
 function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('show')}function closeModal(){$('#modal').classList.remove('show')}
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 function saveFile(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast('فایل دانلود شد ✓')}
-const msgOf=l=>`سلام ${l.name||'دوست عزیز'}،\nلایسنس مادام‌العمر «فاکتور آنلاین» شما:\nشماره مشتری: ${l.customerNumber}\nکد لایسنس: ${l.code}\nبرای فعال‌سازی، در بخش «فعال‌سازی لایسنس» برنامه این دو را وارد کنید.`;
-/* ===== ورود ===== */
-function login(){if($('#pw').value===String.fromCharCode(...PW)){$('#login').style.display='none';$('#app').style.display='block';$('#lockBtn').style.display='';$('#pw').value='';renderList()}else toast('رمز نادرست است')}
-$('#pwGo').onclick=login;$('#pw').onkeydown=e=>e.key==='Enter'&&login();
+let PRIV=null,PUB=null;
+const msgOf=l=>`سلام ${l.name||'دوست عزیز'}،\nلایسنس «فاکتور آنلاین» شما آماده است:\n\n${l.token}\n\nفعال‌سازی: در برنامه به بخش «لایسنس» بروید، کد بالا را کامل بچسبانید و «فعال‌سازی» را بزنید.${l.dev?'\n(این لایسنس فقط روی دستگاه با شناسه‌ی '+l.dev+' کار می‌کند.)':''}`;
+/* ===== راه‌اندازی و ورود ===== */
+function show(){const b=blobGet();$('#setup').style.display=b?'none':'';$('#login').style.display=b&&!PRIV?'':'none';$('#app').style.display=PRIV?'':'none';$('#lockBtn').style.display=PRIV?'':'none'}
+$('#s_go').onclick=async()=>{const p=$('#s_p1').value;if(p.length<8){toast('رمز حداقل ۸ نویسه باشد');return}if(p!==$('#s_p2').value){toast('تکرار رمز یکسان نیست');return}
+ $('#s_go').disabled=true;toast('در حال ساخت کلید...');
+ try{const b=await makeKeyBlob(p);localStorage.setItem(KEYK,JSON.stringify(b));PRIV=await openKey(b,p);PUB=b.pub;enter();toast('کلید ساخته شد؛ حالا پشتیبان کلید را دانلود کنید');$$('.tabs [data-t]')[3].click()}catch(e){toast('خطا در ساخت کلید')}$('#s_go').disabled=false};
+$('#l_go').onclick=async()=>{const b=blobGet();try{PRIV=await openKey(b,$('#l_p').value);PUB=b.pub;$('#l_p').value='';enter()}catch(e){PRIV=null;toast('رمز نادرست است')}};
+$('#l_p').onkeydown=e=>e.key==='Enter'&&$('#l_go').click();
+$('#l_imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const b=JSON.parse(r.result);if(!b.c||!b.s||!b.i||!b.pub)throw 0;localStorage.setItem(KEYK,JSON.stringify(b));toast('کلید بازیابی شد؛ رمز را وارد کنید');show()}catch(x){toast('فایل پشتیبان کلید معتبر نیست')}};r.readAsText(f);e.target.value=''};
 $('#lockBtn').onclick=()=>location.reload();
-$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$('.tabs [data-t]').forEach(x=>x.className='btn'+(x===b?'':' w'));['new','list','chk'].forEach(t=>$('#t-'+t).style.display=t===b.dataset.t?'':'none');if(b.dataset.t==='list')renderList()});
+function enter(){show();renderList();renderKey()}
+$$('.tabs [data-t]').forEach(b=>b.onclick=()=>{$$('.tabs [data-t]').forEach(x=>x.className='btn'+(x===b?'':' w'));['new','list','chk','key'].forEach(t=>$('#t-'+t).style.display=t===b.dataset.t?'':'none');if(b.dataset.t==='list')renderList()});
 /* ===== صدور ===== */
-$('#genBtn').onclick=()=>{
+$('#n_bind').onchange=()=>{$('#n_devbox').style.display=$('#n_bind').checked?'':'none'};
+$('#n_type').onchange=()=>{$('#n_daybox').style.display=$('#n_type').value==='time'?'':'none'};
+const DEVRE=/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
+$('#genBtn').onclick=async()=>{
  const no=norm($('#n_no').value);if(!/^[A-Za-z0-9]+$/.test(no)){toast('شماره مشتری معتبر وارد کنید (حروف انگلیسی و عدد)');return}
- const L=ld();if(L.some(l=>l.customerNumber===no)&&!confirm('برای این شماره مشتری قبلا لایسنس صادر شده. باز هم صادر شود؟'))return;
- let code;do{code=makeCode(no)}while(L.some(l=>l.code===code));
- const rec={id:uid(),customerNumber:no,name:$('#n_name').value.trim(),mobile:norm($('#n_mob').value),code,fullCode:no+'-'+code,createdAt:Date.now(),type:'lifetime'};
- L.push(rec);sv(L);
- $('#genOut').innerHTML=`<div class="box ok"><div>✅ لایسنس ساخته شد</div><div class="code" style="margin:8px 0">${esc(rec.fullCode)}</div><div class="row"><button class="btn sm s" data-cp="${rec.id}">کپی پیام برای مشتری</button><button class="btn sm w" data-cf="${rec.id}">کپی کد کامل</button><button class="btn sm w" data-qr="${rec.id}">QR</button></div></div>`;
- $('#n_no').value=$('#n_name').value=$('#n_mob').value='';
+ const bind=$('#n_bind').checked;let dev=norm($('#n_dev').value).toUpperCase().replace(/\s+/g,'');if(/^[A-Z2-9]{12}$/.test(dev))dev=dev.replace(/(.{4})(.{4})(.{4})/,'$1-$2-$3');
+ if(bind&&!DEVRE.test(dev)){toast('شناسه‌ی دستگاه را درست وارد کنید (مثل ABCD-EFGH-JKLM)');return}
+ const time=$('#n_type').value==='time',days=parseInt(norm($('#n_days').value),10);if(time&&!(days>0&&days<=3650)){toast('مدت را بین ۱ تا ۳۶۵۰ روز وارد کنید');return}
+ const now=Date.now(),p={v:1,id:uid(),n:no,nm:$('#n_name').value.trim(),t:now};if(bind)p.d=dev;if(time)p.e=now+days*864e5;
+ const token=await signToken(PRIV,p),L=ld();
+ const rec={id:p.id,no,name:p.nm,mobile:norm($('#n_mob').value),dev:bind?dev:'',exp:p.e||0,token,createdAt:now,revoked:false};L.push(rec);sv(L);
+ $('#genOut').innerHTML=`<div class="box ok"><div>✅ لایسنس ساخته شد</div><div class="code" style="margin:8px 0;font-weight:500">${esc(token)}</div><div class="row"><button class="btn sm s" data-cp="${rec.id}">کپی پیام برای مشتری</button><button class="btn sm w" data-ct="${rec.id}">کپی فقط کد</button></div></div>`;
+ $('#n_no').value=$('#n_name').value=$('#n_mob').value=$('#n_dev').value='';
 };
 /* ===== لیست ===== */
 function renderList(){
- const q=norm($('#q').value).toLowerCase(),L=ld().slice().sort((a,b)=>b.createdAt-a.createdAt).filter(l=>!q||(l.name+' '+l.mobile+' '+l.customerNumber+' '+l.fullCode).toLowerCase().includes(q));
+ const q=norm($('#q').value).toLowerCase(),L=ld().slice().sort((a,b)=>b.createdAt-a.createdAt).filter(l=>!q||(l.name+' '+l.mobile+' '+l.no+' '+l.dev+' '+l.id).toLowerCase().includes(q));
  $('#cnt').textContent=L.length+' لایسنس';
- $('#list').innerHTML=L.map(l=>`<div class="item"><div class="row"><b style="flex:2">${esc(l.name)||'بدون نام'}</b><span class="muted" style="flex:none">${esc(jd(l.createdAt))}</span></div><div class="muted">مشتری ${esc(l.customerNumber)}${l.mobile?' · '+esc(l.mobile):''}</div><div class="code" style="margin:6px 0">${esc(l.fullCode)}</div><div class="row"><button class="btn sm s" data-cp="${l.id}">پیام</button><button class="btn sm w" data-cf="${l.id}">کپی کد</button><button class="btn sm w" data-qr="${l.id}">QR</button><button class="btn sm w" data-ed="${l.id}">✏️</button><button class="btn sm r" data-dl="${l.id}">🗑</button></div></div>`).join('')||'<p class="muted">لایسنسی ثبت نشده است.</p>';
+ $('#list').innerHTML=L.map(l=>`<div class="item"><div class="row"><b style="flex:2">${esc(l.name)||'بدون نام'}</b><span class="badge ${l.revoked?'b-no':'b-ok'}" style="flex:none">${l.revoked?'باطل':'فعال'}</span></div><div class="muted">مشتری ${esc(l.no)}${l.mobile?' · '+esc(l.mobile):''} · ${esc(jd(l.createdAt))}</div><div class="muted">${l.dev?'دستگاه: <span class="code">'+esc(l.dev)+'</span>':'بدون قفل دستگاه'} · ${l.exp?'تا '+esc(jd(l.exp))+(l.exp<Date.now()?' (منقضی)':''):'مادام‌العمر'}</div><div class="row" style="margin-top:8px"><button class="btn sm s" data-cp="${l.id}">پیام</button><button class="btn sm w" data-ct="${l.id}">کد</button><button class="btn sm w" data-ed="${l.id}">✏️</button><button class="btn sm ${l.revoked?'w':'r'}" data-rv="${l.id}">${l.revoked?'رفع ابطال':'ابطال'}</button><button class="btn sm r" data-dl="${l.id}">🗑</button></div></div>`).join('')||'<p class="muted">لایسنسی ثبت نشده است.</p>';
 }
 $('#q').oninput=renderList;
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const D=b.dataset,id=D.cp||D.cf||D.qr||D.ed||D.dl,L=ld(),l=L.find(x=>x.id===id);
- if(D.cp&&l)copy(msgOf(l));
- if(D.cf&&l)copy(l.fullCode);
- if(D.qr&&l){modal(`<h3>QR کد لایسنس</h3><div id="qrBox" style="display:flex;justify-content:center;margin:10px 0"></div><div class="code">${esc(l.fullCode)}</div><button class="btn w" onclick="closeModal()" style="margin-top:12px;width:100%">بستن</button>`);
-  try{new QRCode($('#qrBox'),{text:l.fullCode,width:200,height:200})}catch(x){$('#qrBox').textContent='QR در دسترس نیست (اینترنت لازم است)'}}
- if(D.ed&&l){modal(`<h3>ویرایش</h3><label>نام</label><input id="e_n" value="${esc(l.name)}"><label>موبایل</label><input id="e_m" dir="ltr" value="${esc(l.mobile)}"><button class="btn s" id="e_ok" style="width:100%;margin-top:12px">ذخیره</button>`);
+ const b=e.target.closest('button');if(!b||!b.dataset)return;const D=b.dataset,id=D.cp||D.ct||D.ed||D.rv||D.dl;if(!id)return;const L=ld(),l=L.find(x=>x.id===id);if(!l)return;
+ if(D.cp)copy(msgOf(l));if(D.ct)copy(l.token);
+ if(D.rv){l.revoked=!l.revoked;sv(L);renderList();toast(l.revoked?'ابطال شد؛ فایل ابطال را دوباره بسازید و منتشر کنید':'ابطال برداشته شد')}
+ if(D.ed){modal(`<h3>ویرایش</h3><label>نام</label><input id="e_n" value="${esc(l.name)}"><label>موبایل</label><input id="e_m" dir="ltr" value="${esc(l.mobile)}"><button class="btn s full" id="e_ok" style="margin-top:12px">ذخیره</button>`);
   $('#e_ok').onclick=()=>{l.name=$('#e_n').value.trim();l.mobile=norm($('#e_m').value);sv(L);closeModal();renderList()}}
- if(D.dl&&l&&confirm('این لایسنس حذف شود؟')){sv(L.filter(x=>x.id!==id));renderList()}
+ if(D.dl&&confirm('این رکورد از فهرست حذف شود؟ (لایسنس صادرشده همچنان کار می‌کند؛ برای غیرفعال‌کردن از «ابطال» استفاده کنید)')){sv(L.filter(x=>x.id!==id));renderList()}
 });
 const q2=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-$('#csvBtn').onclick=()=>saveFile(new Blob(['\ufeff'+[['شماره مشتری','نام','موبایل','کد کامل','تاریخ'].map(q2).join(','),...ld().map(l=>[l.customerNumber,l.name,l.mobile,l.fullCode,jd(l.createdAt)].map(q2).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}),'licenses.csv');
+$('#csvBtn').onclick=()=>saveFile(new Blob(['\ufeff'+[['شماره مشتری','نام','موبایل','شناسه دستگاه','انقضا','وضعیت','تاریخ','کد'].map(q2).join(','),...ld().map(l=>[l.no,l.name,l.mobile,l.dev,l.exp?jd(l.exp):'مادام‌العمر',l.revoked?'باطل':'فعال',jd(l.createdAt),l.token].map(q2).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}),'licenses.csv');
 $('#jsonBtn').onclick=()=>saveFile(new Blob([JSON.stringify(ld(),null,1)],{type:'application/json'}),'licenses-backup.json');
-$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const A=JSON.parse(r.result),L=ld();let n=0;A.forEach(x=>{if(x&&x.fullCode&&!L.some(l=>l.fullCode===x.fullCode)){L.push({...x,id:x.id||uid()});n++}});sv(L);renderList();toast(n+' لایسنس اضافه شد ✓')}catch(x){toast('فایل نامعتبر است')}};r.readAsText(f);e.target.value=''};
-/* ===== بررسی صحت ===== */
-$('#chkBtn').onclick=()=>{
- let no=norm($('#c_no').value),code=norm($('#c_code').value).toUpperCase();
- const full=code.match(/^([A-Z0-9]+)-(VPCDR-.+)$/i);if(full){no=full[1];code=full[2].toUpperCase();$('#c_no').value=no;$('#c_code').value=code}
- const ok=validLic(no,code),rec=ld().find(l=>l.customerNumber===no&&l.code===code);
- $('#chkOut').innerHTML=ok?`<div class="box ok">✅ این لایسنس معتبر است${rec?`<div class="muted" style="margin-top:6px">صادرشده برای: ${esc(rec.name)||'—'} · ${esc(rec.mobile)||''} · ${esc(jd(rec.createdAt))}</div>`:'<div class="muted" style="margin-top:6px">⚠️ در فهرست شما ثبت نشده (شاید جای دیگری صادر شده)</div>'}</div>`:'<div class="box no">❌ شماره مشتری یا کد لایسنس درست نیست</div>';
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const A=JSON.parse(r.result),L=ld();let n=0;A.forEach(x=>{if(x&&x.token&&x.id&&!L.some(l=>l.id===x.id)){L.push(x);n++}});sv(L);renderList();toast(n+' لایسنس اضافه شد ✓')}catch(x){toast('فایل نامعتبر است')}};r.readAsText(f);e.target.value=''};
+$('#revBtn').onclick=()=>{const ids=ld().filter(l=>l.revoked).map(l=>l.id);saveFile(new Blob([JSON.stringify({revoked:ids},null,1)],{type:'application/json'}),'revoked.json');modal(`<h3>🚫 فایل ابطال</h3><p class="muted">فایل <b>revoked.json</b> دانلود شد (${ids.length} لایسنس باطل). آن را کنار فایل‌های برنامه روی سایت قرار دهید و در <span dir="ltr">index.html</span> مقدار <span dir="ltr">LIC_REVOKE_URL</span> را برابر آدرس آن بگذارید. برنامه‌ی مشتری هر بار که آنلاین باشد آن را می‌خواند.</p><button class="btn w full" onclick="closeModal()">بستن</button>`)};
+/* ===== بررسی ===== */
+$('#chkBtn').onclick=async()=>{
+ const tok=$('#c_tok').value;let p=null;try{p=await verifyToken(PUB,tok)}catch(e){}
+ if(!p){$('#chkOut').innerHTML='<div class="box no">❌ امضا معتبر نیست؛ این کد با کلید شما ساخته نشده یا ناقص/دست‌کاری شده است.</div>';return}
+ const rec=ld().find(l=>l.id===p.id),dead=p.e&&p.e<Date.now();
+ $('#chkOut').innerHTML=`<div class="box ${rec&&rec.revoked||dead?'warn':'ok'}">✅ امضا معتبر است${rec&&rec.revoked?' — ⚠️ ولی باطل شده':''}${dead?' — ⚠️ منقضی شده':''}<div class="muted" style="margin-top:6px">مشتری ${esc(p.n)} · ${esc(p.nm||'')}<br>${p.d?'دستگاه: <span class="code">'+esc(p.d)+'</span>':'بدون قفل دستگاه'}<br>${p.e?'تا '+esc(jd(p.e)):'مادام‌العمر'} · صدور: ${esc(jd(p.t))}${rec?'':'<br>⚠️ در فهرست این مرورگر نیست'}</div></div>`;
 };
+/* ===== کلید و پشتیبان ===== */
+function renderKey(){$('#k_pub').value='const LIC_PUB='+JSON.stringify(PUB)+';'}
+$('#k_cp').onclick=()=>copy($('#k_pub').value);
+$('#k_bk').onclick=()=>saveFile(new Blob([localStorage.getItem(KEYK)],{type:'application/json'}),'license-key-backup.json');
+$('#k_ch').onclick=async()=>{const n=$('#k_n').value;if(n.length<8){toast('رمز جدید حداقل ۸ نویسه باشد');return}
+ try{const b=blobGet(),jwk=await unsealJwk(b,$('#k_o').value),nb=await sealKey(jwk,b.pub,n);localStorage.setItem(KEYK,JSON.stringify(nb));$('#k_o').value=$('#k_n').value='';toast('رمز تغییر کرد ✓ — پشتیبان تازه بگیرید')}catch(e){toast('رمز فعلی درست نیست')}};
+$('#k_del').onclick=()=>{const w=prompt('برای حذف کلید، کلمه‌ی «حذف» را بنویسید');if(w==='حذف'){localStorage.removeItem(KEYK);location.reload()}};
+show();
 </script>
 </body>
 </html>
