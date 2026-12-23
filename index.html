@@ -555,7 +555,7 @@ function updateLicenseStatusBadge(){
 }
 /* ========= لایسنس امضاشده (ECDSA P-256): بدون سرور و قابل تایید آفلاین ========= */
 /* کلید عمومی را از «مدیریت لایسنس ← کلید و پشتیبان» کپی کنید و جای null بگذارید (کلید خصوصی هرگز نباید اینجا بیاید) */
-const LIC_PUB=null;
+const LIC_PUB={"kty":"EC","crv":"P-256","x":"TfK0dhMXmQyoguDUrNPv0vaHI-fLi5nHeYUDXU4NTbo","y":"Oa6X-p_A0KjVafYD94Re2fqbsVpFlBDjbONPhzeM9JE"};
 /* لایسنس‌های قدیمی (VPCDR-...) تا این زمان معتبر می‌مانند؛ null = بدون محدودیت */
 const LEGACY_UNTIL=1805673600000;
 /* اختیاری: آدرس فایل ابطال (مثلا آدرس برنامه + revoked.json)؛ خالی = غیرفعال */
